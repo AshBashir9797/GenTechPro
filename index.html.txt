@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GenTechPro — Smart Proposal Development & Staffing Solutions</title>
+  <meta name="description" content="GenTechPro — Helping companies win more contracts and build stronger teams." />
+  <style>
+    /* Basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#0f172a}
+
+    /* Header / nav */
+    .topbar{background:#071033;color:#fff}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#0ea5e9,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav ul{list-style:none;display:flex;gap:16px;align-items:center}
+    nav a{color:inherit;text-decoration:none;padding:8px 10px;border-radius:6px}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    /* Dropdown */
+    .nav-item{position:relative}
+    .dropdown{position:absolute;left:0;top:calc(100% + 6px);background:#fff;color:#0f172a;min-width:300px;border-radius:8px;box-shadow:0 8px 30px rgba(2,6,23,0.2);overflow:hidden;display:none}
+    .dropdown a{display:block;padding:12px 14px;border-bottom:1px solid #f1f5f9}
+    .dropdown a:last-child{border-bottom:0}
+    .nav-item:focus-within > .dropdown,.nav-item:hover > .dropdown{display:block}
+
+    /* Hero */
+    .hero{background-image:linear-gradient(180deg,rgba(7,16,51,0.6),rgba(7,16,51,0.6)),url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center;color:#fff;padding:80px 0}
+    .hero-inner{display:flex;align-items:center;gap:40px}
+    .hero h1{font-size:2rem;line-height:1.05;margin-bottom:12px}
+    .hero p.lead{font-size:1.1rem;opacity:0.95;margin-bottom:18px}
+    .cta{display:inline-block;background:#06b6d4;color:#042c3c;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+
+    /* Sections */
+    section{padding:54px 0}
+    h2.section-title{font-size:1.25rem;margin-bottom:12px;color:#0f172a}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+    .muted{color:#475569;font-size:0.95rem}
+
+    /* Services layout */
+    .services-list{display:flex;flex-direction:column;gap:12px}
+    .service-item{padding:12px;border-left:3px solid #7c3aed;background:linear-gradient(180deg,#fff,#fbfbff);border-radius:6px}
+
+    /* Careers & contact styles */
+    .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    form input,form textarea,form select{width:100%;padding:10px;border:1px solid #e6eef8;border-radius:8px;margin-bottom:10px}
+    form button{background:#7c3aed;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+
+    footer{background:#0b1220;color:#cbd5e1;padding:28px 0;font-size:0.95rem}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero-inner{flex-direction:column;align-items:flex-start}
+      .two-cols{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      nav ul{display:none}
+      .mobile-toggle{display:block}
+      .grid{grid-template-columns:1fr}
+    }
+    .mobile-toggle{display:none;background:transparent;border:0;color:inherit;font-size:20px}
+    .mobile-nav{display:none;background:#071033;padding:12px;border-radius:8px;margin-top:8px}
+    .mobile-nav a{display:block;padding:8px 10px}
+    .mobile-nav .dropdown{position:static;display:block;background:transparent;box-shadow:none;color:#fff}
+    .mobile-nav .dropdown a{color:#fff;border-bottom:1px solid rgba(255,255,255,0.06)}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">G</div>
+          <div>
+            <div style="font-weight:700">GenTechPro</div>
+            <div style="font-size:13px;opacity:0.9">Smart Proposal Development & Staffing Solutions for U.S. Businesses</div>
+          </div>
+        </div>
+
+        <nav>
+          <button class="mobile-toggle" aria-expanded="false" aria-controls="mobileNav" id="mobileToggle">☰</button>
+          <ul id="mainNav">
+            <li><a href="#home">Home</a></li>
+            <li class="nav-item">
+              <a href="#services" aria-haspopup="true">Services ▾</a>
+              <div class="dropdown" role="menu" aria-label="Services submenu">
+                <a href="#proposal">Proposal Development & Capture Support</a>
+                <a href="#staffing">Staffing & Workforce Solutions</a>
+                <a href="#appdev">Application Design & Development</a>
+                <a href="#analytics">Advanced Analytics & Automation</a>
+                <a href="#security">Information Security Solutions</a>
+                <a href="#integration">Technology Integration Services</a>
+              </div>
+            </li>
+            <li><a href="#trends">Trends & Insights</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+          <div id="mobileNav" class="mobile-nav">
+            <a href="#home">Home</a>
+            <div>
+              <a href="#services">Services ▾</a>
+              <div class="dropdown">
+                <a href="#proposal">Proposal Development & Capture Support</a>
+                <a href="#staffing">Staffing & Workforce Solutions</a>
+                <a href="#appdev">Application Design & Development</a>
+                <a href="#analytics">Advanced Analytics & Automation</a>
+                <a href="#security">Information Security Solutions</a>
+                <a href="#integration">Technology Integration Services</a>
+              </div>
+            </div>
+            <a href="#trends">Trends & Insights</a>
+            <a href="#careers">Careers</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+          </div>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div style="max-width:700px">
+          <h1>GenTechPro<br><span style="font-size:1rem;font-weight:600">Helping companies win more contracts and build stronger teams.</span></h1>
+          <p class="lead">Smart Proposal Development & Staffing Solutions for U.S. Businesses — federal, state, and commercial contracting expertise that drives wins and delivery.</p>
+          <p>
+            <a class="cta" href="#contact">Request a Consultation</a>
+            <a style="margin-left:12px;color:#fff;text-decoration:underline" href="#careers">Submit Resume</a>
+          </p>
+        </div>
+        <div style="flex:1;min-height:220px"></div>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <h2 class="section-title">Services</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card" id="proposal">
+          <h3>Proposal Development & Capture Support</h3>
+          <p class="muted">Capture & Pre-Proposal Support • Proposal Writing & Development • Quality & Competitive Reviews</p>
+          <div class="services-list" style="margin-top:10px">
+            <div class="service-item"><strong>Capture & Pre-Proposal</strong> — Market research & opportunity identification; Pipeline development; Win strategy sessions; Teaming partner support.</div>
+            <div class="service-item"><strong>Proposal Writing & Development</strong> — Planning, scheduling, technical writing, editing, graphics, and final production support.</div>
+            <div class="service-item"><strong>Quality & Competitive Reviews</strong> — Red Team, Gold Team, compliance reviews, post-submission debriefs.</div>
+          </div>
+          <p style="margin-top:10px;font-weight:600">With GenTechPro, you gain a proposal team that understands the federal, state, and commercial contracting landscape—and knows what it takes to win.</p>
+        </div>
+
+        <div class="card" id="staffing">
+          <h3>Staffing & Workforce Solutions</h3>
+          <p class="muted">Securing the contract is only the first step. Delivering requires the right people.</p>
+          <ul style="margin-top:10px;line-height:1.5">
+            <li>IT & Technical Specialists — Developers, engineers, cybersecurity experts, help desk staff</li>
+            <li>Healthcare Professionals — Nurses, allied health workers, clinical technicians</li>
+            <li>Proposal & Business Development Experts — Proposal writers, capture managers, compliance reviewers</li>
+            <li>Administrative & Professional Support — Project managers, HR, finance, and operations staff</li>
+            <li>Cleared Professionals — Secret, Top Secret, and TS/SCI personnel</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Flexible Workforce Models</strong> — Contract staffing, contract-to-hire, direct hire, rapid response staffing.</p>
+        </div>
+
+        <div class="card" id="appdev">
+          <h3>Application Design & Development</h3>
+          <p class="muted">Custom web, mobile, and enterprise applications with user-centered design and future-ready architecture.</p>
+          <div style="margin-top:8px">
+            <ul>
+              <li>Custom-Built Solutions aligned to business goals</li>
+              <li>User-Centered Design and accessibility</li>
+              <li>Scalable & integratable systems</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" id="analytics">
+          <h3>Advanced Analytics & Automation</h3>
+          <p class="muted">Predictive models, dashboards, and AI-powered process automation to unlock smarter decisions and efficiency.</p>
+        </div>
+
+        <div class="card" id="security">
+          <h3>Information Security Solutions</h3>
+          <p class="muted">Threat protection, compliance frameworks (FISMA, NIST, HIPAA), and secure infrastructure design for resilient systems.</p>
+        </div>
+
+        <div class="card" id="integration">
+          <h3>Technology Integration Services</h3>
+          <p class="muted">Systems integration, cloud & infrastructure modernization, and emerging technology enablement (AI, automation).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trends" class="container">
+      <h2 class="section-title">Trends & Insights</h2>
+      <div class="card" style="margin-top:12px">
+        <p class="muted">Stay ahead with insights on government contracting shifts, workforce dynamics, and technology adoption. Explore best practices, technology spotlights, market intelligence, and success stories from our partners.</p>
+      </div>
+    </section>
+
+    <section id="careers" class="container">
+      <h2 class="section-title">Careers — Build Your Career With GenTechPro</h2>
+      <div class="two-cols" style="margin-top:12px">
+        <div class="card">
+          <h3>Why Work With Us?</h3>
+          <ul style="line-height:1.5">
+            <li>Challenging & rewarding projects</li>
+            <li>Career growth & development</li>
+            <li>Diverse industries and nationwide opportunities</li>
+            <li>Supportive team culture</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Submit Your Resume</h3>
+          <form onsubmit="event.preventDefault();alert('Resume submitted (demo) — we will contact you.');">
+            <input type="text" placeholder="Full name" required />
+            <input type="email" placeholder="Email" required />
+            <select required>
+              <option value="">Select role of interest</option>
+              <option>IT & Technical</option>
+              <option>Healthcare</option>
+              <option>Proposal & Business Development</option>
+              <option>Administrative & Professional</option>
+            </select>
+            <input type="text" placeholder="Location (City, State)" />
+            <textarea placeholder="Short message or resume link" rows="4"></textarea>
+            <button type="submit">Submit Resume</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About Us</h2>
+      <div class="card" style="margin-top:12px">
+        <h3>Who We Are</h3>
+        <p class="muted">A trusted partner delivering tailored technology and staffing solutions for government and enterprise clients.</p>
+        <h4 style="margin-top:10px">Mission & Vision</h4>
+        <p class="muted">To empower organizations with innovative, secure, and scalable solutions that drive long-term success.</p>
+        <h4 style="margin-top:10px">Core Values</h4>
+        <p class="muted">Integrity, excellence, collaboration, and client focus guide everything we do.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="two-cols" style="margin-top:12px">
+        <div class="card">
+          <h3>For Businesses</h3>
+          <p class="muted"><a href="#" style="text-decoration:underline">Request a Consultation</a></p>
+
+          <h3 style="margin-top:12px">For Job Seekers</h3>
+          <p class="muted"><a href="#careers" style="text-decoration:underline">Submit Resume</a></p>
+
+          <h3 style="margin-top:12px">Contact Info</h3>
+          <p class="muted">Phone: (555) 555-0123<br/>Email: info@gentechpro.example<br/>Office: Remote / Nationwide</p>
+
+          <h3 style="margin-top:12px">Social</h3>
+          <p class="muted">LinkedIn | Twitter/X | Facebook</p>
+        </div>
+        <div class="card">
+          <h3>Quick Contact Form</h3>
+          <form onsubmit="event.preventDefault();alert('Message received (demo).');">
+            <input type="text" placeholder="Name" required />
+            <input type="email" placeholder="Email" required />
+            <input type="text" placeholder="Company" />
+            <textarea placeholder="How can we help?" rows="5"></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column">
+        <strong>GenTechPro</strong>
+        <small class="muted">Copyright © GenTechPro</small>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#trends">Trends & Insights</a>
+        <a href="#about">About Us</a>
+        <a href="#careers">Careers</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle && mobileToggle.addEventListener('click', () => {
+      const open = mobileNav.style.display === 'block';
+      mobileNav.style.display = open ? 'none' : 'block';
+      mobileToggle.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Close mobile nav on link click (helpful in single-file demo)
+    mobileNav && mobileNav.addEventListener('click', (e) => {
+      if(e.target.tagName === 'A') mobileNav.style.display = 'none';
+    });
+
+    // Simple keyboard accessibility for dropdown (desktop)
+    document.querySelectorAll('.nav-item > a').forEach(a => {
+      a.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const dd = a.parentElement.querySelector('.dropdown');
+          if(dd) dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+        }
+      })
+    });
+  </script>
+</body>
+</html>
